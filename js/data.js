@@ -15,7 +15,7 @@ window.PORTFOLIO_DATA = {
     {
       index: "01",
       title: "Synq",
-      host: "call-automation-ochre.netlify.app",
+      host: "call-automation-ochre.vercel.app",
       url: "https://call-automation-ochre.netlify.app/",
       description:
         "AI missed-call voice receptionist with automated calendar availability checks and booking workflows.",
