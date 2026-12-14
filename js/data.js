@@ -3,7 +3,7 @@ window.PORTFOLIO_DATA = {
     name: "Kapil Paudel",
     status: "Building & shipping",
     tagline:
-      "Full-stack developer building web apps, automation tools, and self-hosted infrastructure.",
+      "Building web apps, automation tools, and self-hosted infrastructure.",
     about:
       "BSc CSIT student in Nepal focused on shipping practical web applications, automation pipelines, and self-hosted Linux systems. Equally comfortable writing TypeScript interfaces and hardening Dockerized PostgreSQL servers over SSH.",
     email: "kapilpaudel2618@gmail.com",

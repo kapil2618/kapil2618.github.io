@@ -7,11 +7,16 @@
   <meta name="description" content="Full-stack developer building web apps, automation tools, and self-hosted infrastructure." />
   <meta name="theme-color" content="#09090B" />
 
-  <!-- Open Graph (swap og-image.png once you create a preview banner) -->
+  <!-- Open Graph & Twitter Card -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kapil2618.github.io/" />
   <meta property="og:title" content="Kapil Paudel — Full-Stack Developer" />
   <meta property="og:description" content="Full-stack developer building web apps, automation tools, and self-hosted infrastructure." />
-  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:image" content="https://kapil2618.github.io/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kapil Paudel — Full-Stack Developer" />
+  <meta name="twitter:description" content="Full-stack developer building web apps, automation tools, and self-hosted infrastructure." />
+  <meta name="twitter:image" content="https://kapil2618.github.io/assets/og-image.png" />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
@@ -54,46 +59,87 @@
   <main id="main">
     <!-- Hero Section -->
     <section id="top" class="hero">
-      <div class="container">
-        <div class="reveal-mask">
-          <div class="reveal-line reveal-delay-1">
-            <div class="status-pill" id="hero-status">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span id="hero-status-text">Building &amp; shipping</span>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="reveal-mask">
+            <div class="reveal-line reveal-delay-1">
+              <div class="status-pill" id="hero-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hero-status-text">Building &amp; shipping</span>
+              </div>
+            </div>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="reveal-mask">
+              <span class="reveal-line reveal-delay-2" id="hero-name">Kapil Paudel</span>
+            </span>
+          </h1>
+
+          <p class="hero__role">
+            <span class="reveal-mask">
+              <span class="reveal-line reveal-delay-2">Full-Stack Developer</span>
+            </span>
+          </p>
+
+          <p class="hero__lead">
+            <span class="reveal-mask">
+              <span class="reveal-line reveal-delay-3" id="hero-tagline">
+                Full-stack developer building web apps, automation tools, and self-hosted infrastructure.
+              </span>
+            </span>
+          </p>
+
+          <div class="reveal-mask">
+            <div class="reveal-line reveal-delay-4 hero__actions">
+              <a href="#projects" class="btn btn--primary">
+                <span>View Work</span>
+                <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3.25v9.5m0 0-3.75-3.75M8 12.75l3.75-3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a href="https://github.com/kapil2618" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" id="hero-github-link">
+                <span>GitHub</span>
+                <svg class="icon icon--arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5 11.5 4.5m0 0H5.75m5.75 0v5.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
             </div>
           </div>
         </div>
 
-        <h1 class="hero__title">
-          <span class="reveal-mask">
-            <span class="reveal-line reveal-delay-2" id="hero-name">Kapil Paudel</span>
-          </span>
-        </h1>
-
-        <p class="hero__lead">
-          <span class="reveal-mask">
-            <span class="reveal-line reveal-delay-3" id="hero-tagline">
-              Full-stack developer building web apps, automation tools, and self-hosted infrastructure.
-            </span>
-          </span>
-        </p>
-
-        <div class="reveal-mask">
-          <div class="reveal-line reveal-delay-4 hero__actions">
-            <a href="#projects" class="btn btn--primary">
-              <span>View Work</span>
-              <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 3.25v9.5m0 0-3.75-3.75M8 12.75l3.75-3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a href="https://github.com/kapil2618" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" id="hero-github-link">
-              <span>GitHub</span>
-              <svg class="icon icon--arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4.5 11.5 11.5 4.5m0 0H5.75m5.75 0v5.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
+        <!-- Right-side Terminal Preview Card -->
+        <aside class="hero-terminal reveal-line reveal-delay-3" aria-label="Quick project overview">
+          <div class="hero-terminal__bar">
+            <span class="term-dot" aria-hidden="true"></span>
+            <span class="term-dot" aria-hidden="true"></span>
+            <span class="term-dot" aria-hidden="true"></span>
           </div>
-        </div>
+          <div class="hero-terminal__body">
+            <div class="hero-terminal__host">
+              <span class="hero-terminal__badge">
+                <span class="clock-dot" aria-hidden="true"></span>
+                <span>[KP]</span>
+              </span>
+              <span class="hero-terminal__domain">kapilpaudel.is-a.dev</span>
+            </div>
+
+            <div class="hero-terminal__list">
+              <a href="https://call-automation-ochre.vercel.app/" target="_blank" rel="noopener noreferrer" class="hero-terminal__item">
+                <span class="hero-terminal__idx">01 /</span>
+                <span class="hero-terminal__text"><strong>Synq</strong> — AI Voice Receptionist</span>
+              </a>
+              <a href="https://shree-collection-opal.vercel.app/" target="_blank" rel="noopener noreferrer" class="hero-terminal__item">
+                <span class="hero-terminal__idx">02 /</span>
+                <span class="hero-terminal__text"><strong>Shree Collection</strong> — Full-Stack E-Commerce</span>
+              </a>
+              <a href="#systems" class="hero-terminal__item">
+                <span class="hero-terminal__idx">03 /</span>
+                <span class="hero-terminal__text"><strong>Systems &amp; CLI</strong> — VPS &amp; Automation Tools</span>
+              </a>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 

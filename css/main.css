@@ -1100,3 +1100,190 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================
+   Design Polish + OG-Style Hero Upgrade
+   ========================================================= */
+
+/* Mobile-safe viewport height + sticky-safe horizontal clip */
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+/* Keep all buttons on a single line */
+.btn,
+.cmd-trigger,
+.email-pill__copy {
+  white-space: nowrap;
+}
+
+/* Align Systems & CLI text flush with section headers and cards */
+@media (min-width: 901px) {
+  .system-row {
+    margin-inline: -16px;
+  }
+}
+
+/* Slashed zeros + zero horizontal jitter on live clock & indices */
+.footer-clock,
+.project-card__index,
+.section-index,
+.system-row__name,
+.email-pill__address,
+.hero-terminal__idx {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* Softer eased radial spotlight falloff */
+.project-card::before {
+  background: radial-gradient(
+    420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    var(--spotlight-border) 0%,
+    rgba(255, 255, 255, 0.12) 22%,
+    rgba(255, 255, 255, 0.03) 38%,
+    transparent 52%
+  );
+}
+
+/* Hero: Subtle Dark Grid + Soft Emerald Ambient Glow */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 104px 96px;
+  background-image:
+    radial-gradient(circle at 68% 45%, rgba(16, 185, 129, 0.10) 0%, rgba(16, 185, 129, 0.03) 34%, transparent 64%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.hero__title {
+  margin-bottom: 10px;
+}
+
+.hero__role {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+}
+
+/* Right-Side Terminal Preview Card */
+.hero-terminal {
+  border-radius: var(--radius-md);
+  background: rgba(17, 17, 20, 0.88);
+  border: 1px solid var(--accent-border);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.55),
+    0 0 40px rgba(16, 185, 129, 0.08);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero-terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(9, 9, 11, 0.6);
+}
+
+.term-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.hero-terminal__body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-terminal__host {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.hero-terminal__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.hero-terminal__domain {
+  color: var(--text-secondary);
+}
+
+.hero-terminal__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-terminal__item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 9, 11, 0.65);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.hero-terminal__item strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.hero-terminal__idx {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.hero-terminal__item:hover {
+  border-color: var(--accent-border);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+}
+
+.hero-terminal__item:hover .hero-terminal__idx {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
