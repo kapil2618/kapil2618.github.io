@@ -3,23 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kapil Paudel — Full-Stack Developer</title>
-  <meta name="description" content="Full-stack developer building web apps, automation tools, and self-hosted infrastructure." />
-  <meta name="theme-color" content="#09090B" />
-  <link rel="canonical" href="https://kapilpaudel.is-a.dev/">
-  
+  <title>Kapil Paudel — Full-Stack &amp; Infrastructure Engineer</title>
+  <meta name="description" content="Kapil Paudel — Full-stack developer building web applications, automation pipelines, and self-hosted Linux infrastructure." />
+  <meta name="theme-color" content="#0B0B0D" />
+  <link rel="canonical" href="https://kapilpaudel.is-a.dev/" />
+
   <!-- Open Graph & Twitter Card -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kapilpaudel.is-a.dev/" />
-  <meta property="og:title" content="Kapil Paudel — Full-Stack Developer" />
-  <meta property="og:description" content="Full-stack developer building web apps, automation tools, and self-hosted infrastructure." />
+  <meta property="og:title" content="Kapil Paudel — Full-Stack &amp; Infrastructure Engineer" />
+  <meta property="og:description" content="Full-stack developer building web applications, automation pipelines, and self-hosted Linux infrastructure." />
   <meta property="og:image" content="https://kapilpaudel.is-a.dev/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kapil Paudel — Full-Stack Developer" />
-  <meta name="twitter:description" content="Full-stack developer building web apps, automation tools, and self-hosted infrastructure." />
+  <meta name="twitter:title" content="Kapil Paudel — Full-Stack &amp; Infrastructure Engineer" />
+  <meta name="twitter:description" content="Full-stack developer building web applications, automation pipelines, and self-hosted Linux infrastructure." />
   <meta name="twitter:image" content="https://kapilpaudel.is-a.dev/assets/og-image.png" />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kapil Paudel",
+    "url": "https://kapilpaudel.is-a.dev/",
+    "jobTitle": "Full-Stack Developer",
+    "email": "mailto:kapilpaudel2618@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Butwal",
+      "addressCountry": "NP"
+    },
+    "sameAs": [
+      "https://github.com/kapil2618",
+      "https://www.linkedin.com/in/kapil-paudel-1a6a15446/"
+    ]
+  }
+  </script>
 
   <!-- Typography: Geist + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,196 +49,156 @@
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/main.css" />
-
-  <!-- Mark JS availability before first paint to prevent scroll-reveal flicker -->
-  <script>document.documentElement.classList.add('js-enabled');</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Sticky Header -->
+  <!-- Minimal Sticky Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Kapil Paudel — Home">
-        <span class="brand__mark" aria-hidden="true">KP</span>
         <span class="brand__name">Kapil Paudel</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+        <a href="#projects" class="nav-link" data-nav="projects">Work</a>
         <a href="#systems" class="nav-link" data-nav="systems">Systems</a>
         <a href="#about" class="nav-link" data-nav="about">About</a>
         <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
       </nav>
 
       <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Open command palette">
-        <span class="cmd-trigger__label">Menu</span>
+        <span class="cmd-trigger__label">Index</span>
         <kbd class="kbd" id="cmd-shortcut-hint">⌘K</kbd>
       </button>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero Section -->
+    <!-- Editorial Hero -->
     <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="reveal-mask">
-            <div class="reveal-line reveal-delay-1">
-              <div class="status-pill" id="hero-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span id="hero-status-text">Building &amp; shipping</span>
-              </div>
-            </div>
-          </div>
+      <div class="container">
+        <p class="hero__eyebrow" id="hero-eyebrow">Butwal, Nepal &middot; Full-Stack &amp; Linux Infrastructure</p>
+        <h1 class="hero__title" id="hero-name">Kapil Paudel</h1>
+        <p class="hero__lead" id="hero-tagline">
+          Full-stack developer building web applications, automation pipelines, and self-hosted Linux infrastructure—from zero-dependency financial audit engines to hardened Dockerized production stacks.
+        </p>
 
-          <h1 class="hero__title">
-            <span class="reveal-mask">
-              <span class="reveal-line reveal-delay-2" id="hero-name">Kapil Paudel</span>
-            </span>
-          </h1>
-
-          <p class="hero__role">
-            <span class="reveal-mask">
-              <span class="reveal-line reveal-delay-2">Full-Stack Developer</span>
-            </span>
-          </p>
-
-          <p class="hero__lead">
-            <span class="reveal-mask">
-              <span class="reveal-line reveal-delay-3" id="hero-tagline">
-                Full-stack developer building web apps, automation tools, and self-hosted infrastructure.
-              </span>
-            </span>
-          </p>
-
-          <div class="reveal-mask">
-            <div class="reveal-line reveal-delay-4 hero__actions">
-              <a href="#projects" class="btn btn--primary">
-                <span>View Work</span>
-                <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M8 3.25v9.5m0 0-3.75-3.75M8 12.75l3.75-3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
-              <a href="https://github.com/kapil2618" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" id="hero-github-link">
-                <span>GitHub</span>
-                <svg class="icon icon--arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4.5 11.5 11.5 4.5m0 0H5.75m5.75 0v5.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
-            </div>
-          </div>
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--primary">
+            <span>Selected Work</span>
+            <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3.25v9.5m0 0-3.75-3.75M8 12.75l3.75-3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="https://github.com/kapil2618" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" id="hero-github-link">
+            <span>GitHub</span>
+            <svg class="icon icon--arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5 11.5 4.5m0 0H5.75m5.75 0v5.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/kapil-paudel-1a6a15446/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" id="hero-linkedin-link">
+            <span>LinkedIn</span>
+            <svg class="icon icon--arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5 11.5 4.5m0 0H5.75m5.75 0v5.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button type="button" class="btn btn--subtle" id="hero-copy-email" aria-label="Copy email address">
+            <span>Copy Email</span>
+          </button>
         </div>
 
-        <!-- Right-side Terminal Preview Card -->
-        <aside class="hero-terminal reveal-line reveal-delay-3" aria-label="Quick project overview">
-          <div class="hero-terminal__bar">
-            <span class="term-dot" aria-hidden="true"></span>
-            <span class="term-dot" aria-hidden="true"></span>
-            <span class="term-dot" aria-hidden="true"></span>
+        <dl class="hero-meta">
+          <div class="hero-meta__item">
+            <dt>Focus</dt>
+            <dd>Backend Systems, Automation &amp; Web Apps</dd>
           </div>
-          <div class="hero-terminal__body">
-            <div class="hero-terminal__host">
-              <span class="hero-terminal__badge">
-                <span class="clock-dot" aria-hidden="true"></span>
-                <span>[KP]</span>
-              </span>
-              <span class="hero-terminal__domain">kapilpaudel.is-a.dev</span>
-            </div>
-
-            <div class="hero-terminal__list">
-              <a href="https://call-automation-ochre.vercel.app/" target="_blank" rel="noopener noreferrer" class="hero-terminal__item">
-                <span class="hero-terminal__idx">01 /</span>
-                <span class="hero-terminal__text"><strong>Synq</strong> — AI Voice Receptionist</span>
-              </a>
-              <a href="https://shree-collection-opal.vercel.app/" target="_blank" rel="noopener noreferrer" class="hero-terminal__item">
-                <span class="hero-terminal__idx">02 /</span>
-                <span class="hero-terminal__text"><strong>Shree Collection</strong> — Full-Stack E-Commerce</span>
-              </a>
-              <a href="#systems" class="hero-terminal__item">
-                <span class="hero-terminal__idx">03 /</span>
-                <span class="hero-terminal__text"><strong>Systems &amp; CLI</strong> — VPS &amp; Automation Tools</span>
-              </a>
-            </div>
+          <div class="hero-meta__item">
+            <dt>Core Stack</dt>
+            <dd>TypeScript, Python, PostgreSQL, Docker, Linux</dd>
           </div>
-        </aside>
+          <div class="hero-meta__item">
+            <dt>Availability</dt>
+            <dd>Open to remote engineering &amp; automation work</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <!-- Featured Web Builds -->
+    <!-- 01 — Selected Work -->
     <section id="projects" class="section">
       <div class="container">
-        <div class="section-header scroll-reveal">
+        <div class="section-header">
           <div class="section-meta">
             <span class="section-index">01</span>
-            <h2 class="section-title">Featured Builds</h2>
+            <h2 class="section-title">Selected Work</h2>
           </div>
-          <p class="section-subtitle">Hosted web applications — click any card to launch the live demo.</p>
+          <p class="section-subtitle">Production web apps and client builds with live deployments and source code.</p>
         </div>
 
-        <div class="projects-grid scroll-reveal" id="projects-grid"></div>
+        <div class="work-list" id="projects-grid"></div>
       </div>
     </section>
 
-    <!-- Systems, Infrastructure & CLI -->
+    <!-- 02 — Systems & Infrastructure -->
     <section id="systems" class="section">
       <div class="container">
-        <div class="section-header scroll-reveal">
+        <div class="section-header">
           <div class="section-meta">
             <span class="section-index">02</span>
-            <h2 class="section-title">Systems &amp; CLI</h2>
+            <h2 class="section-title">Systems &amp; Infrastructure</h2>
           </div>
-          <p class="section-subtitle">Infrastructure configurations, auditing utilities, and automation scripts on GitHub.</p>
+          <p class="section-subtitle">Self-hosted stacks, server hardening, and automated monitoring utilities.</p>
         </div>
 
-        <div class="systems-list scroll-reveal" id="systems-list"></div>
+        <div class="systems-list" id="systems-list"></div>
       </div>
     </section>
 
-    <!-- About & Stack -->
+    <!-- 03 — About & Stack -->
     <section id="about" class="section">
       <div class="container">
-        <div class="section-header scroll-reveal">
+        <div class="section-header">
           <div class="section-meta">
             <span class="section-index">03</span>
             <h2 class="section-title">About &amp; Stack</h2>
           </div>
         </div>
 
-        <div class="about-grid scroll-reveal">
+        <div class="about-grid">
           <div class="about-bio">
             <p id="about-copy"></p>
-            <div class="about-facts">
+            <dl class="about-facts">
               <div class="fact-item">
-                <span class="fact-label">Base</span>
-                <span class="fact-value">Butwal, Nepal (UTC+5:45)</span>
+                <dt class="fact-label">Location</dt>
+                <dd class="fact-value">Butwal, Nepal (UTC+5:45)</dd>
               </div>
               <div class="fact-item">
-                <span class="fact-label">Focus</span>
-                <span class="fact-value">Web Apps · Automation · Linux Infra</span>
+                <dt class="fact-label">Education</dt>
+                <dd class="fact-value">BSc CSIT (Computer Science &amp; IT)</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          <div class="stack-grid" id="stack-grid"></div>
+          <div class="stack-table" id="stack-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section (Option A: Copyable Email + Direct Links) -->
+    <!-- 04 — Contact -->
     <section id="contact" class="section section--contact">
       <div class="container">
-        <div class="contact-card scroll-reveal">
+        <div class="contact-block">
           <div class="contact-copy">
             <span class="section-index">04 / Contact</span>
-            <h2 class="contact-title">Have an interesting engineering problem or project in mind?</h2>
-            <p class="contact-sub">Direct email is the fastest way to reach me. Copy the address or open your mail client directly.</p>
+            <h2 class="contact-title">Let's talk about engineering, automation, or self-hosted infra.</h2>
+            <p class="contact-sub">Email is the fastest way to reach me—usually same-day response.</p>
           </div>
 
           <div class="contact-actions">
             <div class="email-pill">
-              <a href="mailto:hello@kapil.is-a.dev" class="email-pill__address" id="contact-email-link">
-                hello@kapil.is-a.dev
+              <a href="mailto:kapilpaudel2618@gmail.com" class="email-pill__address" id="contact-email-link">
+                kapilpaudel2618@gmail.com
               </a>
               <button type="button" class="email-pill__copy" id="copy-email-btn" aria-label="Copy email address">
                 <svg class="icon copy-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -243,10 +224,9 @@
     <div class="container footer-inner">
       <p class="footer-copy">&copy; <span id="footer-year">2026</span> Kapil Paudel</p>
       <div class="footer-clock" aria-label="Local time in Butwal, Nepal">
-        <span class="clock-dot" aria-hidden="true"></span>
         <span>Butwal, NP</span>
         <span class="clock-sep" aria-hidden="true">&middot;</span>
-        <time id="local-clock">--:--:--</time>
+        <time id="local-clock">--:--:-- NPT</time>
       </div>
     </div>
   </footer>
@@ -263,7 +243,7 @@
           type="text"
           id="cmd-input"
           class="cmd-input"
-          placeholder="Search projects, repos, or actions..."
+          placeholder="Search work, repos, or actions..."
           autocomplete="off"
           spellcheck="false"
         />
