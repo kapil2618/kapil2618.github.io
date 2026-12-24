@@ -21,186 +21,154 @@
   function renderPortfolio() {
     const { profile, projects, systems, stack } = data;
 
-    document.getElementById("hero-name").textContent = profile.name;
-    document.getElementById("hero-status-text").textContent = profile.status;
-    document.getElementById("hero-tagline").textContent = profile.tagline;
-    document.getElementById("hero-github-link").href = profile.github;
-    document.getElementById("about-copy").textContent = profile.about;
-
+    const nameEl = document.getElementById("hero-name");
+    const eyebrowEl = document.getElementById("hero-eyebrow");
+    const taglineEl = document.getElementById("hero-tagline");
+    const githubEl = document.getElementById("hero-github-link");
+    const linkedinEl = document.getElementById("hero-linkedin-link");
+    const aboutEl = document.getElementById("about-copy");
     const emailLink = document.getElementById("contact-email-link");
-    emailLink.textContent = profile.email;
-    emailLink.href = `mailto:${profile.email}`;
+    const yearEl = document.getElementById("footer-year");
 
-    document.getElementById("footer-year").textContent = new Date().getFullYear();
+    if (nameEl) nameEl.textContent = profile.name;
+    if (eyebrowEl) eyebrowEl.textContent = profile.eyebrow;
+    if (taglineEl) taglineEl.textContent = profile.tagline;
+    if (githubEl) githubEl.href = profile.github;
+    if (linkedinEl) linkedinEl.href = profile.linkedin;
+    if (aboutEl) aboutEl.textContent = profile.about;
+    if (emailLink) {
+      emailLink.textContent = profile.email;
+      emailLink.href = `mailto:${profile.email}`;
+    }
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // Featured Web Builds
+    // 01 — Selected Work
     const projectsGrid = document.getElementById("projects-grid");
-    projectsGrid.innerHTML = projects
-      .map(
-        (item) => `
-          <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="project-card">
-            <div class="project-card__inner">
-              <div>
-                <div class="project-card__top">
-                  <span class="project-card__index">${escapeHTML(item.index)}</span>
-                  <span class="project-card__arrow" aria-hidden="true">${ARROW_SVG}</span>
+    if (projectsGrid) {
+      projectsGrid.innerHTML = projects
+        .map((item) => {
+          const repoLink = item.repo
+            ? `<a href="${escapeHTML(item.repo)}" target="_blank" rel="noopener noreferrer" class="work-link"><span>Source</span>${ARROW_SVG}</a>`
+            : "";
+
+          return `
+            <article class="work-row">
+              <div class="work-row__rail">
+                <span class="work-row__index">${escapeHTML(item.index)}</span>
+                <span class="work-row__type">${escapeHTML(item.type)}</span>
+              </div>
+              <div class="work-row__content">
+                <div class="work-row__head">
+                  <h3 class="work-row__title">
+                    <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.title)}</a>
+                  </h3>
+                  <div class="work-row__links">
+                    <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="work-link work-link--primary">
+                      <span>Live</span>${ARROW_SVG}
+                    </a>
+                    ${repoLink}
+                  </div>
                 </div>
-                <h3 class="project-card__title">${escapeHTML(item.title)}</h3>
-                <span class="project-card__host">${escapeHTML(item.host)}</span>
-                <p class="project-card__desc">${escapeHTML(item.description)}</p>
+                <p class="work-row__desc">${escapeHTML(item.description)}</p>
+                <p class="work-row__highlight">${escapeHTML(item.highlight)}</p>
+                <div class="tag-list">
+                  ${item.stack.map((tech) => `<span class="tag">${escapeHTML(tech)}</span>`).join("")}
+                </div>
               </div>
-              <div class="tag-list">
-                ${item.stack.map((tech) => `<span class="tag">${escapeHTML(tech)}</span>`).join("")}
-              </div>
-            </div>
-          </a>
-        `
-      )
-      .join("");
+            </article>
+          `;
+        })
+        .join("");
+    }
 
-    // Systems & CLI
+    // 02 — Systems & Infrastructure
     const systemsList = document.getElementById("systems-list");
-    systemsList.innerHTML = systems
-      .map(
-        (repo) => `
-          <a href="${escapeHTML(repo.url)}" target="_blank" rel="noopener noreferrer" class="system-row">
-            <div class="system-row__name-wrap">
-              <span class="system-row__dot" aria-hidden="true"></span>
+    if (systemsList) {
+      systemsList.innerHTML = systems
+        .map(
+          (repo) => `
+            <a href="${escapeHTML(repo.url)}" target="_blank" rel="noopener noreferrer" class="system-row">
               <span class="system-row__name">${escapeHTML(repo.name)}</span>
-            </div>
-            <div class="system-row__body">
-              <p class="system-row__desc">${escapeHTML(repo.description)}</p>
+              <div class="system-row__body">
+                <p class="system-row__desc">${escapeHTML(repo.description)}</p>
+                <div class="tag-list">
+                  ${repo.stack.map((tech) => `<span class="tag">${escapeHTML(tech)}</span>`).join("")}
+                </div>
+              </div>
+              <span class="system-row__link">
+                <span>GitHub</span>
+                ${ARROW_SVG}
+              </span>
+            </a>
+          `
+        )
+        .join("");
+    }
+
+    // 03 — Categorized Tech Stack
+    const stackGrid = document.getElementById("stack-grid");
+    if (stackGrid) {
+      stackGrid.innerHTML = stack
+        .map(
+          (group) => `
+            <div class="stack-group">
+              <h3 class="stack-group__label">${escapeHTML(group.category)}</h3>
               <div class="tag-list">
-                ${repo.stack.map((tech) => `<span class="tag">${escapeHTML(tech)}</span>`).join("")}
+                ${group.items.map((tech) => `<span class="tag">${escapeHTML(tech)}</span>`).join("")}
               </div>
             </div>
-            <span class="system-row__link">
-              <span>Source</span>
-              ${ARROW_SVG}
-            </span>
-          </a>
-        `
-      )
-      .join("");
+          `
+        )
+        .join("");
+    }
 
-    // Categorized Tech Stack
-    const stackGrid = document.getElementById("stack-grid");
-    stackGrid.innerHTML = stack
-      .map(
-        (group) => `
-          <div class="stack-group">
-            <h3 class="stack-group__label">${escapeHTML(group.category)}</h3>
-            <div class="tag-list">
-              ${group.items.map((tech) => `<span class="tag">${escapeHTML(tech)}</span>`).join("")}
-            </div>
-          </div>
-        `
-      )
-      .join("");
-
-    // Contact Social Links
+    // 04 — Contact Social Links
     const socialRow = document.getElementById("social-row");
-    const socials = [
-      { label: "GitHub", href: profile.github, external: true },
-      { label: "LinkedIn", href: profile.linkedin, external: true },
-      { label: "Email", href: `mailto:${profile.email}`, external: false },
-    ];
+    if (socialRow) {
+      const socials = [
+        { label: "GitHub", href: profile.github, external: true },
+        { label: "LinkedIn", href: profile.linkedin, external: true },
+        { label: "Email", href: `mailto:${profile.email}`, external: false },
+      ];
 
-    socialRow.innerHTML = socials
-      .map((s) => {
-        const attrs = s.external ? 'target="_blank" rel="noopener noreferrer"' : "";
-        return `
-          <a href="${escapeHTML(s.href)}" ${attrs} class="social-link">
-            <span>${escapeHTML(s.label)}</span>
-            ${ARROW_SVG}
-          </a>
-        `;
-      })
-      .join("");
-  }
-
-  /* 2. Cursor-Tracked Specular Border Spotlight */
-  function initSpotlight() {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-    const grid = document.getElementById("projects-grid");
-    if (!grid) return;
-
-    let rafId = null;
-    let lastEvent = null;
-
-    const updateCards = () => {
-      rafId = null;
-      if (!lastEvent) return;
-
-      const cards = grid.querySelectorAll(".project-card");
-      cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        const x = lastEvent.clientX - rect.left;
-        const y = lastEvent.clientY - rect.top;
-        card.style.setProperty("--mouse-x", `${x}px`);
-        card.style.setProperty("--mouse-y", `${y}px`);
-      });
-    };
-
-    grid.addEventListener("pointerenter", () => {
-      grid.classList.add("is-pointer-active");
-    });
-
-    grid.addEventListener("pointermove", (event) => {
-      lastEvent = event;
-      if (!rafId) {
-        rafId = requestAnimationFrame(updateCards);
-      }
-    });
-
-    grid.addEventListener("pointerleave", () => {
-      grid.classList.remove("is-pointer-active");
-    });
-  }
-
-  /* 3. Scroll Reveals & Active Nav Tracking */
-  function initScrollObservers() {
-    const revealEls = document.querySelectorAll(".scroll-reveal");
-    if ("IntersectionObserver" in window) {
-      const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-      );
-
-      revealEls.forEach((el) => revealObserver.observe(el));
-
-      // Active navigation indicator
-      const sections = document.querySelectorAll("section[id]");
-      const navLinks = document.querySelectorAll(".nav-link");
-
-      const navObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const id = entry.target.getAttribute("id");
-            navLinks.forEach((link) => {
-              link.classList.toggle("is-active", link.dataset.nav === id);
-            });
-          });
-        },
-        { rootMargin: "-35% 0px -55% 0px" }
-      );
-
-      sections.forEach((section) => navObserver.observe(section));
-    } else {
-      revealEls.forEach((el) => el.classList.add("is-visible"));
+      socialRow.innerHTML = socials
+        .map((s) => {
+          const attrs = s.external ? 'target="_blank" rel="noopener noreferrer"' : "";
+          return `
+            <a href="${escapeHTML(s.href)}" ${attrs} class="social-link">
+              <span>${escapeHTML(s.label)}</span>
+              ${ARROW_SVG}
+            </a>
+          `;
+        })
+        .join("");
     }
   }
 
-  /* 4. Toast + Tactile Copy-to-Clipboard */
+  /* 2. Active Nav Tracking */
+  function initNavObserver() {
+    if (!("IntersectionObserver" in window)) return;
+
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach((link) => {
+            link.classList.toggle("is-active", link.dataset.nav === id);
+          });
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+
+    sections.forEach((section) => navObserver.observe(section));
+  }
+
+  /* 3. Toast + Copy-to-Clipboard */
   let toastTimer = null;
 
   function showToast(message) {
@@ -223,7 +191,6 @@
       return;
     }
 
-    // Fallback for file:// or non-secure contexts
     const textarea = document.createElement("textarea");
     textarea.value = text;
     textarea.style.position = "fixed";
@@ -237,29 +204,32 @@
   function initCopyEmail() {
     const btn = document.getElementById("copy-email-btn");
     const label = document.getElementById("copy-email-label");
-    if (!btn || !label) return;
-
+    const heroBtn = document.getElementById("hero-copy-email");
     let resetTimer = null;
 
-    btn.addEventListener("click", async () => {
+    async function handleCopy(updatePill) {
       try {
         await copyText(data.profile.email);
-        btn.classList.add("is-copied");
-        label.textContent = "Copied";
         showToast(`Copied ${data.profile.email}`);
-
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(() => {
-          btn.classList.remove("is-copied");
-          label.textContent = "Copy";
-        }, 2000);
+        if (updatePill && btn && label) {
+          btn.classList.add("is-copied");
+          label.textContent = "Copied";
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            btn.classList.remove("is-copied");
+            label.textContent = "Copy";
+          }, 2000);
+        }
       } catch {
         showToast("Unable to copy — click the email link directly");
       }
-    });
+    }
+
+    if (btn) btn.addEventListener("click", () => handleCopy(true));
+    if (heroBtn) heroBtn.addEventListener("click", () => handleCopy(false));
   }
 
-  /* 5. Live Local Clock (Butwal, Nepal — Asia/Kathmandu) */
+  /* 4. Live Local Clock (Butwal, Nepal — Asia/Kathmandu) */
   function initClock() {
     const clockEl = document.getElementById("local-clock");
     if (!clockEl) return;
@@ -280,7 +250,7 @@
     setInterval(tick, 1000);
   }
 
-  /* 6. Command Palette (Cmd+K / Ctrl+K) */
+  /* 5. Command Palette (Cmd+K / Ctrl+K) */
   function initCommandPalette() {
     const trigger = document.getElementById("cmd-trigger");
     const shortcutHint = document.getElementById("cmd-shortcut-hint");
@@ -290,7 +260,6 @@
 
     if (!trigger || !backdrop || !input || !resultsEl) return;
 
-    // Platform-aware shortcut badge
     const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
     if (shortcutHint) {
       shortcutHint.textContent = isMac ? "⌘K" : "Ctrl K";
@@ -298,17 +267,26 @@
 
     const actions = [
       ...data.projects.map((p) => ({
-        group: "Live Demos",
+        group: "Selected Work (Live)",
         title: p.title,
         meta: p.host,
-        keywords: `${p.title} ${p.stack.join(" ")} demo live`,
+        keywords: `${p.title} ${p.type} ${p.stack.join(" ")} demo live`,
         run: () => window.open(p.url, "_blank", "noopener,noreferrer"),
       })),
+      ...data.projects
+        .filter((p) => p.repo)
+        .map((p) => ({
+          group: "Source Code",
+          title: `${p.title} (GitHub)`,
+          meta: "GitHub ↗",
+          keywords: `${p.title} source repo github code`,
+          run: () => window.open(p.repo, "_blank", "noopener,noreferrer"),
+        })),
       ...data.systems.map((s) => ({
-        group: "Systems & CLI",
+        group: "Systems & Infrastructure",
         title: s.name,
         meta: "GitHub ↗",
-        keywords: `${s.name} ${s.stack.join(" ")} github repo`,
+        keywords: `${s.name} ${s.stack.join(" ")} github repo infra`,
         run: () => window.open(s.url, "_blank", "noopener,noreferrer"),
       })),
       {
@@ -337,14 +315,14 @@
       },
       {
         group: "Navigation",
-        title: "Jump to Featured Builds",
+        title: "Jump to Selected Work",
         meta: "#projects",
         keywords: "projects work web",
         run: () => document.getElementById("projects")?.scrollIntoView(),
       },
       {
         group: "Navigation",
-        title: "Jump to Systems & CLI",
+        title: "Jump to Systems & Infrastructure",
         meta: "#systems",
         keywords: "systems infra docker cli",
         run: () => document.getElementById("systems")?.scrollIntoView(),
@@ -367,7 +345,6 @@
 
     let filtered = [...actions];
     let activeIndex = 0;
-    let lastFocused = null;
 
     function renderResults() {
       if (!filtered.length) {
@@ -402,7 +379,6 @@
     }
 
     function openPalette() {
-      lastFocused = document.activeElement;
       backdrop.classList.add("is-open");
       backdrop.setAttribute("aria-hidden", "false");
       document.body.classList.add("modal-open");
@@ -417,9 +393,7 @@
       backdrop.classList.remove("is-open");
       backdrop.setAttribute("aria-hidden", "true");
       document.body.classList.remove("modal-open");
-      if (lastFocused && typeof lastFocused.focus === "function") {
-        lastFocused.focus();
-      }
+      trigger.focus();
     }
 
     function executeActive() {
@@ -499,10 +473,9 @@
     });
   }
 
-  /* Initialize Everything */
+  /* Initialize */
   renderPortfolio();
-  initSpotlight();
-  initScrollObservers();
+  initNavObserver();
   initCopyEmail();
   initClock();
   initCommandPalette();
