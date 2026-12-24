@@ -38,7 +38,7 @@ window.PORTFOLIO_DATA = {
       description:
         "Fast, mobile-first local service landing site engineered for layout clarity and instant load performance.",
       stack: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
-    },
+    }, { index: "04", title: "NetBack", host: "netback.kapilpaudel2618.workers.dev", url: "https://netback.kapilpaudel2618.workers.dev/", description: "Zero-dependency, client-side supplier rebate audit engine and tier-cliff analyzer with integer-cent math, defensive ERP CSV parsing, and an 11-case Node.js test suite.", stack: ["JavaScript", "HTML/CSS", "Cloudflare Workers", "Node.js"], },
   ],
 
   systems: [
@@ -46,8 +46,8 @@ window.PORTFOLIO_DATA = {
       name: "vps-hardened-stack",
       url: "https://github.com/kapil2618/vps-hardened-stack",
       description:
-        "Self-hosted production VPS architecture running Docker Compose, PostgreSQL, Caddy, and automated Restic backup/recovery drills.",
-      stack: ["Docker", "PostgreSQL", "Caddy", "Restic"],
+        "Self-hosted queue-mode n8n stack with PostgreSQL 16, Redis 7, Caddy 2 auto-HTTPS, Uptime Kuma monitoring, and encrypted Restic backups.",
+      stack: ["Docker", "n8n", "PostgreSQL 16", "Redis 7", "Caddy 2", "Restic"],
     },
     {
       name: "ini-doomsday-watcher",
