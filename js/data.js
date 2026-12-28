@@ -18,28 +18,6 @@ window.PORTFOLIO_DATA = {
 
   projects: [
     {
-      id: "netback",
-      title: "NetBack",
-      subtitle: "Client-Side Supplier Rebate Audit Engine",
-      kind: "FinOps Engine",
-      host: "netback.kapilpaudel2618.workers.dev",
-      url: "https://netback.kapilpaudel2618.workers.dev/",
-      repo: "https://github.com/kapil2618/netback",
-      description:
-        "Zero-dependency, client-side supplier rebate audit engine and retroactive tier-cliff analyzer built for wholesale controllers to reconcile ERP exports against vendor payout statements.",
-      summary:
-        "Processes sensitive ERP exports entirely in the browser with no external runtime dependencies. Built with integer-cent accounting arithmetic, a defensive CSV parser for messy vendor exports, and an 11-case Node.js test suite.",
-      highlights: [
-        "Integer-cent accounting math to avoid floating-point drift",
-        "Defensive ERP CSV parser handling real-world export quirks",
-        "Retroactive tier-cliff rebate analysis directly in the browser",
-        "11-case Node.js test suite backing reconciliation rules",
-      ],
-      stack: ["JavaScript", "HTML/CSS", "Cloudflare Workers", "Node.js"],
-      preview: "netback",
-      layout: "wide",
-    },
-    {
       id: "synq",
       title: "Synq",
       subtitle: "AI Missed-Call Voice Receptionist",
@@ -59,7 +37,7 @@ window.PORTFOLIO_DATA = {
       ],
       stack: ["Next.js", "TypeScript", "Retell AI", "n8n", "Supabase"],
       preview: "synq",
-      layout: "reverse",
+      layout: "wide",
     },
     {
       id: "shree-collection",
@@ -81,6 +59,28 @@ window.PORTFOLIO_DATA = {
       ],
       stack: ["JavaScript", "Supabase", "HTML/CSS", "Vercel"],
       preview: "shree",
+      layout: "reverse",
+    },
+    {
+      id: "netback",
+      title: "NetBack",
+      subtitle: "Client-Side Supplier Rebate Audit Engine",
+      kind: "FinOps Engine",
+      host: "netback.kapilpaudel2618.workers.dev",
+      url: "https://netback.kapilpaudel2618.workers.dev/",
+      repo: "https://github.com/kapil2618/netback",
+      description:
+        "Zero-dependency, client-side supplier rebate audit engine and retroactive tier-cliff analyzer built for wholesale controllers to reconcile ERP exports against vendor payout statements.",
+      summary:
+        "Processes sensitive ERP exports entirely in the browser with no external runtime dependencies. Built with integer-cent accounting arithmetic, a defensive CSV parser for messy vendor exports, and an 11-case Node.js test suite.",
+      highlights: [
+        "Integer-cent accounting math to avoid floating-point drift",
+        "Defensive ERP CSV parser handling real-world export quirks",
+        "Retroactive tier-cliff rebate analysis directly in the browser",
+        "11-case Node.js test suite backing reconciliation rules",
+      ],
+      stack: ["JavaScript", "HTML/CSS", "Cloudflare Workers", "Node.js"],
+      preview: "netback",
       layout: "wide",
     },
     {
