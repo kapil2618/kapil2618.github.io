@@ -27,6 +27,60 @@
      Bespoke Architectural UI Previews (pure HTML/CSS/SVG)
      ======================================================================== */
   function renderPreview(project) {
+    if (project.preview === "vps") {
+      return `
+        <div class="mock-shell" aria-hidden="true">
+          <div class="mock-chrome">
+            <span class="mock-chrome__url">ssh vps &middot; docker compose</span>
+            <span class="mock-chrome__pill">Restore Verified</span>
+          </div>
+          <div class="mock-body sys-body">
+            <div class="sys-zone">
+              <div class="sys-zone__head">
+                <strong>internal bridge</strong>
+                <span>0 public DB ports</span>
+              </div>
+              <div class="sys-services">
+                <div class="sys-svc"><b>caddy:2</b><span>TLS :443</span></div>
+                <div class="sys-svc"><b>n8n + worker</b><span>1024m</span></div>
+                <div class="sys-svc"><b>redis:7</b><span>AOF &middot; 256m</span></div>
+                <div class="sys-svc"><b>postgres:16</b><span>512m</span></div>
+              </div>
+            </div>
+            <div class="sys-term">
+              <div class="sys-term__line"><span class="sys-prompt">$</span> ./scripts/restore-test.sh</div>
+              <div class="sys-term__line is-muted">restic check &rarr; ok &middot; pg_restore --exit-on-error</div>
+              <div class="sys-term__line is-ok">&#10003; RESTORE TEST PASSED &middot; cleanup trap ran</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (project.preview === "watcher") {
+      return `
+        <div class="mock-shell" aria-hidden="true">
+          <div class="mock-chrome">
+            <span class="mock-chrome__url">systemctl --user status ini-watcher</span>
+            <span class="mock-chrome__pill">active</span>
+          </div>
+          <div class="mock-body sys-body">
+            <div class="sys-term">
+              <div class="sys-term__line is-ok">&#9679; ini-watcher.service &mdash; active (running)</div>
+              <div class="sys-term__line is-muted">Restart=always &middot; RestartSec=10 &middot; jitter 60s+5..20s</div>
+              <div class="sys-term__line"><span class="sys-prompt">&gt;</span> state file: dedupe armed &middot; timeout 10s</div>
+            </div>
+            <div class="sys-kv-grid">
+              <div class="sys-kv"><span>Watchdog</span><strong>3-strike alert</strong></div>
+              <div class="sys-kv"><span>Heartbeats</span><strong>10:00&ndash;20:00 NPT</strong></div>
+              <div class="sys-kv"><span>Channels</span><strong>Telegram + ntfy</strong></div>
+              <div class="sys-kv"><span>Self-test</span><strong>--canary</strong></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     if (project.preview === "netback") {
       return `
         <div class="mock-shell" aria-hidden="true">
@@ -221,7 +275,7 @@
      2. Render Dynamic Portfolio Content
      ======================================================================== */
   function renderContent() {
-    const { profile, projects, systems, stack } = data;
+    const { profile, projects, systems, notes, roadmap, earlierWork, stack } = data;
 
     document.getElementById("hero-name").textContent = profile.name;
     document.getElementById("hero-tagline").textContent = profile.tagline;
@@ -266,10 +320,10 @@
                   <span>Case Study</span>
                 </button>
                 <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="text-link">
-                  <span>Live</span>
+                  <span>${escapeHTML(item.primaryLabel || "Live")}</span>
                   ${ARROW_SVG}
                 </a>
-                ${item.repo ? `<a href="${escapeHTML(item.repo)}" target="_blank" rel="noopener noreferrer" class="text-link"><span>Source</span>${ARROW_SVG}</a>` : ""}
+                ${item.repo && item.repo !== item.url ? `<a href="${escapeHTML(item.repo)}" target="_blank" rel="noopener noreferrer" class="text-link"><span>Source</span>${ARROW_SVG}</a>` : ""}
               </div>
             </div>
           </article>
@@ -328,6 +382,66 @@
         `;
       })
       .join("");
+
+    // Engineering Notes
+    const notesGrid = document.getElementById("notes-grid");
+    if (notesGrid && Array.isArray(notes)) {
+      notesGrid.innerHTML = notes
+        .map(
+          (note) => `
+            <article class="note-card">
+              <span class="note-tag">${escapeHTML(note.tag)}</span>
+              <h3 class="note-title">${escapeHTML(note.title)}</h3>
+              <p class="note-body">${escapeHTML(note.body)}</p>
+              <a href="${escapeHTML(note.refUrl)}" target="_blank" rel="noopener noreferrer" class="text-link note-link">
+                <span>${escapeHTML(note.refLabel)}</span>
+                ${ARROW_SVG}
+              </a>
+            </article>
+          `
+        )
+        .join("");
+    }
+
+    // Roadmap / Next on the Bench
+    const roadmapList = document.getElementById("roadmap-list");
+    if (roadmapList && Array.isArray(roadmap)) {
+      roadmapList.innerHTML = roadmap
+        .map(
+          (item) => `
+            <div class="roadmap-item">
+              <span class="roadmap-badge">${escapeHTML(item.status)}</span>
+              <div>
+                <strong>${escapeHTML(item.title)}</strong>
+                <p>${escapeHTML(item.desc)}</p>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    // Compact Earlier Web & Client Work
+    const earlierList = document.getElementById("earlier-list");
+    if (earlierList && Array.isArray(earlierWork)) {
+      earlierList.innerHTML = earlierWork
+        .map(
+          (item) => `
+            <div class="earlier-row">
+              <div class="earlier-meta">
+                <strong>${escapeHTML(item.title)}</strong>
+                <span>${escapeHTML(item.kind)}</span>
+              </div>
+              <p class="earlier-desc">${escapeHTML(item.summary)}</p>
+              <div class="earlier-links">
+                <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="text-link"><span>Live</span>${ARROW_SVG}</a>
+                ${item.repo ? `<a href="${escapeHTML(item.repo)}" target="_blank" rel="noopener noreferrer" class="text-link"><span>Source</span>${ARROW_SVG}</a>` : ""}
+              </div>
+            </div>
+          `
+        )
+        .join("");
+    }
 
     // Discipline Stack Matrix
     const stackGrid = document.getElementById("stack-grid");
@@ -466,10 +580,10 @@
       </div>
       <div class="drawer-cta">
         <a href="${escapeHTML(project.url)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-          <span>Launch Live Demo</span>
+          <span>${escapeHTML(project.primaryLabel || "Open Project")}</span>
           ${ARROW_SVG}
         </a>
-        ${project.repo
+        ${project.repo && project.repo !== project.url
           ? `<a href="${escapeHTML(project.repo)}" target="_blank" rel="noopener noreferrer" class="btn btn--secondary"><span>View Source</span>${ARROW_SVG}</a>`
           : `<a href="${escapeHTML(data.profile.github)}" target="_blank" rel="noopener noreferrer" class="btn btn--secondary"><span>Browse GitHub</span>${ARROW_SVG}</a>`}
       </div>
@@ -762,17 +876,24 @@
       },
       {
         group: "Jump To",
-        title: "Selected Work",
+        title: "Featured Systems",
         meta: "#work",
-        keywords: "work projects builds",
+        keywords: "work projects systems linux",
         run: () => document.getElementById("work")?.scrollIntoView(),
       },
       {
         group: "Jump To",
-        title: "Systems & Automation",
-        meta: "#systems",
-        keywords: "systems docker infra cli",
-        run: () => document.getElementById("systems")?.scrollIntoView(),
+        title: "Architecture & Pipelines",
+        meta: "#architecture",
+        keywords: "systems docker infra architecture pipeline",
+        run: () => document.getElementById("architecture")?.scrollIntoView(),
+      },
+      {
+        group: "Jump To",
+        title: "Engineering Notes & Roadmap",
+        meta: "#notes",
+        keywords: "notes postmortem roadmap open source",
+        run: () => document.getElementById("notes")?.scrollIntoView(),
       },
       {
         group: "Jump To",

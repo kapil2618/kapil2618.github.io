@@ -544,7 +544,7 @@ button {
 
 .stage-switcher {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -553,7 +553,8 @@ button {
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 11px 13px;
+  padding: 10px 11px;
+  min-width: 0;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface-muted);
@@ -2079,5 +2080,325 @@ button {
 
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Systems Previews, Engineering Notes, Roadmap & Earlier Web Work
+   ========================================================================== */
+.sys-body {
+  gap: 10px;
+}
+
+.sys-zone {
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: var(--surface-muted);
+  border: 1px dashed var(--border-strong);
+  display: grid;
+  gap: 8px;
+}
+
+.sys-zone__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--ink-muted);
+}
+
+.sys-zone__head strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sys-services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.sys-svc {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.2px;
+}
+
+.sys-svc b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sys-svc span {
+  color: var(--ink-muted);
+}
+
+.sys-term {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #0E1117;
+  color: #E5E9F0;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.55;
+  display: grid;
+  gap: 2px;
+}
+
+.sys-term__line.is-muted {
+  color: #9AA5B8;
+}
+
+.sys-term__line.is-ok {
+  color: #4ADE80;
+  font-weight: 500;
+}
+
+.sys-prompt {
+  color: #60A5FA;
+  margin-right: 4px;
+}
+
+.sys-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.sys-kv {
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 2px;
+}
+
+.sys-kv span {
+  font-family: var(--font-mono);
+  font-size: 8.8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.sys-kv strong {
+  font-size: 10px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Engineering Notes Grid */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.note-card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.note-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.note-body {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.note-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  width: fit-content;
+}
+
+/* Roadmap Panel */
+.roadmap-panel {
+  margin-top: 28px;
+  padding: 28px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.roadmap-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.roadmap-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.roadmap-sub {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.roadmap-list {
+  display: grid;
+  gap: 14px;
+}
+
+.roadmap-item {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.roadmap-badge {
+  display: inline-flex;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+
+.roadmap-item strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.roadmap-item p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* Compact Earlier Web & Client Work */
+.earlier-wrap {
+  margin-top: 52px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.earlier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.earlier-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.earlier-sub {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.earlier-list {
+  display: grid;
+  gap: 10px;
+}
+
+.earlier-row {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding: 15px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.earlier-meta strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.earlier-meta span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.earlier-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.earlier-links {
+  display: flex;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+  .earlier-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .roadmap-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .roadmap-badge {
+    width: fit-content;
   }
 }

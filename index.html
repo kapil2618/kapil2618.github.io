@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kapil Paudel — Full-Stack &amp; Infrastructure Engineer</title>
-  <meta name="description" content="Kapil Paudel — Full-stack developer building web applications, automation pipelines, and self-hosted Linux infrastructure." />
+  <title>Kapil Paudel — Backend &amp; Linux Infrastructure</title>
+  <meta name="description" content="Kapil Paudel — Backend engineering, hardened Linux infrastructure, automated disaster recovery, and open-source systems tooling." />
   <meta name="theme-color" content="#F3F4F0" id="meta-theme-color" />
   <link rel="canonical" href="https://kapilpaudel.is-a.dev/" />
 
@@ -15,7 +15,7 @@
     "@type": "Person",
     "name": "Kapil Paudel",
     "url": "https://kapilpaudel.is-a.dev/",
-    "jobTitle": "Full-Stack Developer",
+    "jobTitle": "Backend & Linux Infrastructure Engineer",
     "email": "mailto:kapilpaudel2618@gmail.com",
     "address": {
       "@type": "PostalAddress",
@@ -32,12 +32,12 @@
   <!-- Open Graph & Twitter Card -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kapilpaudel.is-a.dev/" />
-  <meta property="og:title" content="Kapil Paudel — Full-Stack Developer" />
-  <meta property="og:description" content="Full-stack developer building web applications, voice & workflow automation, and hardened self-hosted Linux systems." />
+  <meta property="og:title" content="Kapil Paudel — Backend &amp; Linux Infrastructure" />
+  <meta property="og:description" content="Reliable backend services, hardened Linux infrastructure, automated backup verification, and open-source tooling." />
   <meta property="og:image" content="https://kapilpaudel.is-a.dev/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kapil Paudel — Full-Stack Developer" />
-  <meta name="twitter:description" content="Full-stack developer building web applications, voice & workflow automation, and hardened self-hosted Linux systems." />
+  <meta name="twitter:title" content="Kapil Paudel — Backend &amp; Linux Infrastructure" />
+  <meta name="twitter:description" content="Reliable backend services, hardened Linux infrastructure, automated backup verification, and open-source tooling." />
   <meta name="twitter:image" content="https://kapilpaudel.is-a.dev/assets/og-image.png" />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -81,8 +81,9 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a href="#work" class="nav-link" data-nav="work">Work</a>
-        <a href="#systems" class="nav-link" data-nav="systems">Systems</a>
+        <a href="#work" class="nav-link" data-nav="work">Systems</a>
+        <a href="#architecture" class="nav-link" data-nav="architecture">Architecture</a>
+        <a href="#notes" class="nav-link" data-nav="notes">Notes</a>
         <a href="#about" class="nav-link" data-nav="about">About</a>
         <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
       </nav>
@@ -121,8 +122,9 @@
     <!-- Mobile Navigation Panel -->
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
       <div class="container mobile-nav__inner">
-        <a href="#work" class="mobile-nav__link">Work</a>
-        <a href="#systems" class="mobile-nav__link">Systems</a>
+        <a href="#work" class="mobile-nav__link">Systems</a>
+        <a href="#architecture" class="mobile-nav__link">Architecture</a>
+        <a href="#notes" class="mobile-nav__link">Notes</a>
         <a href="#about" class="mobile-nav__link">About</a>
         <a href="#contact" class="mobile-nav__link">Contact</a>
       </div>
@@ -136,12 +138,12 @@
         <div class="hero-copy">
           <h1 class="hero-title" id="hero-name">Kapil Paudel</h1>
           <p class="hero-lead" id="hero-tagline">
-            I build practical web applications, voice &amp; workflow automation, and hardened self-hosted Linux systems.
+            I engineer reliable backend services, hardened Linux infrastructure, and deterministic automation tooling.
           </p>
 
           <div class="hero-actions">
             <a href="#work" class="btn btn--primary">
-              <span>Explore Work</span>
+              <span>Explore Systems</span>
               <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 3.2v9.6m0 0-3.8-3.8M8 12.8l3.8-3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -157,18 +159,18 @@
 
           <p class="hero-status">
             <span class="status-indicator" aria-hidden="true"></span>
-            <span id="hero-status-text">Open to select engineering work</span>
+            <span id="hero-status-text">Open to backend, infra &amp; open-source roles</span>
           </p>
         </div>
 
         <!-- Interactive Build Showcase Deck -->
-        <div class="hero-stage" aria-label="Interactive showcase of featured builds">
+        <div class="hero-stage" aria-label="Interactive showcase of featured engineering builds">
           <div class="stage-frame" id="hero-stage-frame">
             <div class="stage-preview" id="hero-stage-preview"></div>
             <div class="stage-meta">
               <div class="stage-meta__text">
-                <strong id="hero-stage-title">Synq</strong>
-                <span id="hero-stage-subtitle">AI Missed-Call Voice Receptionist</span>
+                <strong id="hero-stage-title">vps-hardened-stack</strong>
+                <span id="hero-stage-subtitle">Hardened Docker Infrastructure &amp; Verified DR Blueprint</span>
               </div>
               <button type="button" class="stage-inspect" id="hero-stage-inspect">
                 <span>Inspect</span>
@@ -179,7 +181,7 @@
             </div>
           </div>
 
-          <div class="stage-switcher" id="hero-stage-tabs" role="tablist" aria-label="Select featured build preview"></div>
+          <div class="stage-switcher" id="hero-stage-tabs" role="tablist" aria-label="Select featured system preview"></div>
         </div>
       </div>
 
@@ -199,43 +201,63 @@
         </div>
         <div class="rail-item">
           <span class="rail-label">Focus</span>
-          <span class="rail-value">Web · Automation · Linux</span>
+          <span class="rail-value">Backend · Linux · Open Source</span>
         </div>
       </div>
     </section>
 
-    <!-- Selected Work (Asymmetric Feature Spreads) -->
+    <!-- Featured Systems & Engineering -->
     <section id="work" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <h2 class="section-title">Selected Work</h2>
-          <p class="section-desc">Live web applications shipped end-to-end. Open a case study for architecture notes or launch the live build.</p>
+          <h2 class="section-title">Featured Systems</h2>
+          <p class="section-desc">Infrastructure blueprints, Linux daemons, and deterministic engines—built around real failure modes, verification, and clean source code.</p>
         </div>
 
         <div class="work-list" id="work-list"></div>
       </div>
     </section>
 
-    <!-- Systems & Automation Ledger -->
-    <section id="systems" class="section section--tinted">
+    <!-- Architecture & Failure-Mode Flows -->
+    <section id="architecture" class="section section--tinted">
       <div class="container">
         <div class="section-head reveal">
-          <h2 class="section-title">Systems &amp; Automation</h2>
-          <p class="section-desc">Self-hosted Linux infrastructure and Python tooling published on GitHub. Expand any row to inspect the pipeline.</p>
+          <h2 class="section-title">Architecture &amp; Pipelines</h2>
+          <p class="section-desc">Expand any system to inspect network isolation, backup verification, or daemon supervision flows.</p>
         </div>
 
         <div class="systems-ledger" id="systems-list"></div>
       </div>
     </section>
 
+    <!-- Engineering Notes & Open-Source Roadmap -->
+    <section id="notes" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Engineering Notes</h2>
+          <p class="section-desc">Practical lessons from building, breaking, and recovering real services on Linux—plus what I am building next.</p>
+        </div>
+
+        <div class="notes-grid reveal" id="notes-grid"></div>
+
+        <div class="roadmap-panel reveal">
+          <div class="roadmap-head">
+            <h3 class="roadmap-title">Next on the Bench</h3>
+            <span class="roadmap-sub">Backend internals, Linux primitives &amp; upstream open-source work</span>
+          </div>
+          <div class="roadmap-list" id="roadmap-list"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- About & Discipline Matrix -->
-    <section id="about" class="section">
+    <section id="about" class="section section--tinted">
       <div class="container">
         <div class="about-layout reveal">
           <div class="about-lead">
-            <h2 class="section-title">Engineer first, generalist by habit.</h2>
+            <h2 class="section-title">Systems-minded, learning in public.</h2>
             <p class="about-body" id="about-copy">
-              BSc CSIT student in Nepal focused on shipping end-to-end software that holds up outside a demo tab. Equally comfortable crafting responsive TypeScript interfaces, wiring automated workflows, and hardening Dockerized PostgreSQL servers over SSH.
+              BSc CSIT student in Nepal specializing in backend engineering, Linux infrastructure, and open-source systems.
             </p>
             <dl class="about-meta">
               <div>
@@ -255,6 +277,15 @@
 
           <div class="stack-matrix" id="stack-grid" aria-label="Technical stack by discipline"></div>
         </div>
+
+        <!-- Compact Earlier Web / Client Work -->
+        <div class="earlier-wrap reveal">
+          <div class="earlier-head">
+            <h3 class="earlier-title">Earlier Web &amp; Client Work</h3>
+            <span class="earlier-sub">End-to-end web products shipped before shifting focus to backend &amp; Linux systems</span>
+          </div>
+          <div class="earlier-list" id="earlier-list"></div>
+        </div>
       </div>
     </section>
 
@@ -263,8 +294,8 @@
       <div class="container">
         <div class="contact-band reveal">
           <div class="contact-copy">
-            <h2 class="contact-title">Let’s build something solid.</h2>
-            <p class="contact-sub">Available for web engineering, workflow automation, and self-hosted infrastructure work. Email gets the fastest reply.</p>
+            <h2 class="contact-title">Let’s build something reliable.</h2>
+            <p class="contact-sub">Open to junior backend, Linux infrastructure, SRE internships, and open-source collaboration. Email gets the fastest reply.</p>
           </div>
 
           <div class="contact-controls">
@@ -292,7 +323,7 @@
   <!-- Minimal Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Kapil Paudel · Built with plain HTML, CSS &amp; JavaScript</p>
+      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Kapil Paudel · Zero-dependency HTML, CSS &amp; JS</p>
       <a href="#top" class="footer-top">Back to top &uarr;</a>
     </div>
   </footer>
@@ -301,7 +332,7 @@
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true">
     <aside class="drawer" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
       <div class="drawer-header">
-        <span class="drawer-kind" id="drawer-kind">Web Application</span>
+        <span class="drawer-kind" id="drawer-kind">System</span>
         <div class="drawer-header__actions">
           <button type="button" class="icon-btn icon-btn--sm" id="drawer-prev" aria-label="Previous project">
             <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -337,7 +368,7 @@
           type="text"
           id="cmd-input"
           class="cmd-input"
-          placeholder="Search builds, repos, theme, or actions..."
+          placeholder="Search systems, repos, notes, theme..."
           autocomplete="off"
           spellcheck="false"
         />
