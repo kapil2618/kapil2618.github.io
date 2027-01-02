@@ -1,31 +1,36 @@
-# Kapil Paudel — Portfolio
+# kapil2618.github.io
 
-Personal portfolio focused on **Backend Engineering, Linux Infrastructure, and Open-Source Systems**. Built with vanilla HTML, CSS, and JavaScript—zero frameworks, zero build steps.
+Static personal portfolio site presenting Kapil Paudel's backend engineering, Linux infrastructure, and open-source projects without a frontend framework or build step.
 
-**Live:** [kapilpaudel.is-a.dev](https://kapilpaudel.is-a.dev/)
+Live site: kapilpaudel.is-a.dev
 
-![Kapil Paudel Portfolio Preview](assets/og-image.png)
+## Architecture & Trade-offs
 
-## Features
+- **Zero-dependency static site:** Uses semantic HTML (`index.html`), modular CSS (`css/tokens.css`, `css/main.css`), and vanilla JavaScript (`js/data.js`, `js/app.js`). Served directly by GitHub Pages with `.nojekyll` and a custom domain via `CNAME`.
+- **Data/presentation separation:** Structured content (projects, pipelines, notes, roadmap, earlier web work, and stack metadata) is centralized in `js/data.js` and rendered by `js/app.js`.
+- **Client-side interactions:** Includes light/dark themes persisted in `localStorage`, a slide-over case-study drawer, a `Ctrl+K` / `Cmd+K` command palette with focus trapping, one-click email copy, and a live UTC+5:45 clock.
+- **Root verification artifacts:** Contains `google96aca67fa35f35db.html` and `zohoverify/` directly at the repository root for domain verification.
+- **Trade-off:** Avoiding a bundler and framework keeps deployment instantaneous and dependency-free, at the cost of manual DOM rendering, no TypeScript/build-time checks, and no automated asset bundling or minification.
 
-- **Zero-dependency stack:** Pure HTML5, modular CSS custom properties, and vanilla JavaScript.
-- **Systems-first showcase:** Highlights `vps-hardened-stack`, `ini-doomsday-watcher`, and `NetBack` with interactive architecture previews, failure-mode notes, and roadmap.
-- **Data-driven content:** All projects, pipelines, notes, roadmap, earlier web work, and stack metadata live in `js/data.js`.
-- **Light & dark themes:** Alabaster & Cobalt (light default) and Matte Obsidian (dark), persisted via `localStorage`.
-- **Accessible interactions:** Slide-over case-study drawer, `Ctrl+K` / `⌘K` command palette with focus trapping, one-click email copy, and a live local clock (`UTC+5:45`).
+## How to Run & Test
 
-## Project Structure
+No build step or package installation is required.
 
-```text
-.
-├── index.html          # Semantic layout, SEO/JSON-LD metadata, and dialogs
-├── assets/
-│   ├── favicon.svg     # Vector favicon
-│   └── og-image.png    # Social preview banner
-├── css/
-│   ├── tokens.css      # Light (Alabaster & Cobalt) and dark (Matte Obsidian) tokens
-│   └── main.css        # Layout, architecture previews, notes/roadmap, responsive styles
-└── js/
-    ├── data.js         # Centralized systems, notes, roadmap, and profile data
-    └── app.js          # DOM rendering, drawer, command palette, and interactions
-```
+1. Clone this repository and move into the repo root:
+   ```bash
+   cd kapil2618.github.io
+   ```
+2. Serve the root directory with any static HTTP server (for example):
+   ```bash
+   python3 -m http.server 8000
+   ```
+3. Open `http://localhost:8000` in a browser.
+
+Live URL: https://kapilpaudel.is-a.dev/
+
+## Known Limitations
+
+- **No automated tests or CI workflows:** The repository has no `.github/workflows/` directory, unit tests, link checkers, or accessibility checks.
+- **No `LICENSE` file or `.gitignore`:** Licensing terms are not declared at the repository root.
+- **Manual content maintenance:** Adding or updating projects requires editing `js/data.js` directly.
+- **Root clutter:** Domain verification files (`google96aca67fa35f35db.html`, `zohoverify/`) sit in the repo root alongside application source.
